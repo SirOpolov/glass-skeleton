@@ -244,15 +244,6 @@ cd Showcase && xcodegen generate && open Showcase.xcodeproj
 
 glass-skeleton is extracted from apps that ship on iPhones every day, among them [dispatch](https://github.com/SirOpolov/dispatch) (IMAP and SMTP mail) and [nightshift](https://github.com/SirOpolov/nightshift) (shift calendar). Only generic building blocks move into the package, app features stay in their apps.
 
-## Roadmap
-
-- [x] **v0.0.1 Blueprint**: architecture, module plan, README
-- [x] Foundation: package, Showcase app, CI, `GlassCore`
-- [x] Uniform UI: `Brand`, `.glassApp`, forms, fields, settings sections
-- [x] Feature modules: calendar, lock, mail, storage, export
-- [x] **v0.1.0 Springjump**: app template, `new-app.sh`, screenshot harness, docs
-- [ ] Move dispatch and nightshift onto the package
-
 ## Requirements
 
 - iOS 26, Xcode 26, Swift 5 language mode
