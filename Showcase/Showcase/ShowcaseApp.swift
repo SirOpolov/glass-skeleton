@@ -12,6 +12,9 @@ struct ShowcaseApp: App {
                 Tab("Forms", systemImage: "list.bullet.rectangle") {
                     FormsView()
                 }
+                Tab("Calendar", systemImage: "calendar") {
+                    CalendarView()
+                }
                 Tab("Settings", systemImage: "gearshape") {
                     SettingsView()
                 }

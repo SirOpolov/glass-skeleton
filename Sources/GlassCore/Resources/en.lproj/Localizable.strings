@@ -1,6 +1,7 @@
 "About" = "About";
 "Appearance" = "Appearance";
 "Auto" = "Auto";
+"CW" = "CW";
 "Cancel" = "Cancel";
 "Custom Color" = "Custom Color";
 "Dark" = "Dark";
@@ -17,7 +18,9 @@
 "Large" = "Large";
 "Light" = "Light";
 "Medium" = "Medium";
+"Next Month" = "Next Month";
 "Normal" = "Normal";
+"Previous Month" = "Previous Month";
 "Restore Default Color" = "Restore Default Color";
 "Save" = "Save";
 "Small" = "Small";
@@ -25,4 +28,5 @@
 "Text Size" = "Text Size";
 "Theme" = "Theme";
 "This cannot be undone." = "This cannot be undone.";
+"Today" = "Today";
 "Version" = "Version";

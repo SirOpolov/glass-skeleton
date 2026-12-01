@@ -1,6 +1,7 @@
 "Add Entry" = "Eintrag hinzufügen";
 "Added" = "Hinzugefügt";
 "Amount" = "Betrag";
+"Calendar" = "Kalender";
 "Color" = "Farbe";
 "Edit Entry" = "Eintrag bearbeiten";
 "Empty State" = "Leerer Zustand";
@@ -19,6 +20,7 @@
 "Settings" = "Einstellungen";
 "Show Toast" = "Hinweis zeigen";
 "Source Code" = "Quellcode";
+"Start" = "Beginn";
 "Theme, text size, accent and language go back to their defaults." = "Design, Textgröße, Akzentfarbe und Sprache werden zurückgesetzt.";
 "Title" = "Titel";
 "Views" = "Ansichten";

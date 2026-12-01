@@ -1,6 +1,7 @@
 "Add Entry" = "Add Entry";
 "Added" = "Added";
 "Amount" = "Amount";
+"Calendar" = "Calendar";
 "Color" = "Color";
 "Edit Entry" = "Edit Entry";
 "Empty State" = "Empty State";
@@ -19,6 +20,7 @@
 "Settings" = "Settings";
 "Show Toast" = "Show Toast";
 "Source Code" = "Source Code";
+"Start" = "Start";
 "Theme, text size, accent and language go back to their defaults." = "Theme, text size, accent and language go back to their defaults.";
 "Title" = "Title";
 "Views" = "Views";

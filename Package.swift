@@ -13,7 +13,7 @@ let package = Package(
     targets: [
         .target(name: "GlassCore", resources: [.process("Resources")]),
         .target(name: "GlassUI", dependencies: ["GlassCore"]),
-        .target(name: "GlassCalendar", dependencies: ["GlassCore"]),
+        .target(name: "GlassCalendar", dependencies: ["GlassUI"]),
         .testTarget(name: "GlassCoreTests", dependencies: ["GlassCore"]),
         .testTarget(name: "GlassUITests", dependencies: ["GlassUI"]),
         .testTarget(name: "GlassCalendarTests", dependencies: ["GlassCalendar"]),
