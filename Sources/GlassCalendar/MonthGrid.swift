@@ -3,22 +3,25 @@ import GlassUI
 
 /// A month from Monday to Sunday with week numbers, weekday names, today ringed in the accent and the selected day
 /// ringed in the primary colour. `cell` adds content below the day number, `fill` colours a day instead of the card
-/// colour.
+/// colour and `fillText` colours the text of filled days, like black on light fills that stay light in dark mode.
+/// Cells stretch to the height of their row, and to the height of the grid when it has room.
 public struct MonthGrid<Cell: View>: View {
     private let year: Int
     private let month: Int
     private let showsWeekNumbers: Bool
     private let selected: Date?
     private let fill: (Date) -> Color?
+    private let fillText: Color?
     private let onTap: ((Date) -> Void)?
     private let cell: (Date) -> Cell
 
-    public init(year: Int, month: Int, showsWeekNumbers: Bool = true, selected: Date? = nil, fill: @escaping (Date) -> Color? = { _ in nil }, onTap: ((Date) -> Void)? = nil, @ViewBuilder cell: @escaping (Date) -> Cell) {
+    public init(year: Int, month: Int, showsWeekNumbers: Bool = true, selected: Date? = nil, fill: @escaping (Date) -> Color? = { _ in nil }, fillText: Color? = nil, onTap: ((Date) -> Void)? = nil, @ViewBuilder cell: @escaping (Date) -> Cell) {
         self.year = year
         self.month = month
         self.showsWeekNumbers = showsWeekNumbers
         self.selected = selected
         self.fill = fill
+        self.fillText = fillText
         self.onTap = onTap
         self.cell = cell
     }
@@ -52,7 +55,7 @@ public struct MonthGrid<Cell: View>: View {
                     }
                     ForEach(0..<7, id: \.self) { index in
                         if let day = week[index] {
-                            DayCell(day: day, selected: selected.map { isSameDay($0, day) } ?? false, fill: fill(day)) {
+                            DayCell(day: day, selected: selected.map { isSameDay($0, day) } ?? false, fill: fill(day), fillText: fillText) {
                                 cell(day)
                             }
                             .onTapGesture {
@@ -72,8 +75,8 @@ public struct MonthGrid<Cell: View>: View {
 
 extension MonthGrid where Cell == EmptyView {
     /// A month grid with only the day numbers.
-    public init(year: Int, month: Int, showsWeekNumbers: Bool = true, selected: Date? = nil, fill: @escaping (Date) -> Color? = { _ in nil }, onTap: ((Date) -> Void)? = nil) {
-        self.init(year: year, month: month, showsWeekNumbers: showsWeekNumbers, selected: selected, fill: fill, onTap: onTap) { _ in
+    public init(year: Int, month: Int, showsWeekNumbers: Bool = true, selected: Date? = nil, fill: @escaping (Date) -> Color? = { _ in nil }, fillText: Color? = nil, onTap: ((Date) -> Void)? = nil) {
+        self.init(year: year, month: month, showsWeekNumbers: showsWeekNumbers, selected: selected, fill: fill, fillText: fillText, onTap: onTap) { _ in
             EmptyView()
         }
     }
@@ -83,22 +86,25 @@ struct DayCell<Content: View>: View {
     let day: Date
     let selected: Bool
     let fill: Color?
+    let fillText: Color?
     @ViewBuilder let content: Content
 
     var body: some View {
         let today = isSameDay(day, .now)
+        let text = fill.flatMap { _ in fillText }.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.primary)
         VStack(spacing: 2) {
             Text(verbatim: String(isoCalendar().component(.day, from: day)))
                 .font(.subheadline.weight(today ? .heavy : .regular))
-                .foregroundStyle(today && fill == nil ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                .foregroundStyle(today && fill == nil ? AnyShapeStyle(.tint) : text)
                 .accessibilityLabel(Text(verbatim: longDayName(day)))
             content
         }
+        .foregroundStyle(text)
         .lineLimit(1)
         .minimumScaleFactor(0.5)
         .padding(.vertical, 6)
         .padding(.horizontal, 1)
-        .frame(maxWidth: .infinity, minHeight: 44, alignment: .top)
+        .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity, alignment: .top)
         .background(fill ?? Color.card, in: .rect(cornerRadius: 10))
         .overlay {
             RoundedRectangle(cornerRadius: 10)
