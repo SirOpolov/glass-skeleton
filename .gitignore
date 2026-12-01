@@ -1,0 +1,11 @@
+.idea
+.DS_Store
+.build/
+.swiftpm/
+*.xcodeproj
+build/
+Payload/
+*.ipa
+Showcase/Showcase/Info.plist
+tasks/
+CLAUDE.md
