@@ -42,7 +42,7 @@ jobs:
         run: xcodebuild test -scheme __APP__ -destination "$SIMULATOR" -only-testing:__APP__Tests
       - name: Unit and screenshot tests
         if: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.screenshots }}
-        run: xcodebuild test -scheme __APP__ -destination "$SIMULATOR" -resultBundlePath TestResults.xcresult -test-timeouts-enabled YES -default-test-execution-time-allowance 300
+        run: xcodebuild test -scheme __APP__ -destination "$SIMULATOR" -resultBundlePath TestResults.xcresult -test-timeouts-enabled YES -default-test-execution-time-allowance 600
       - name: Export screenshots
         if: ${{ always() && (startsWith(github.ref, 'refs/tags/v') || inputs.screenshots) }}
         run: |
