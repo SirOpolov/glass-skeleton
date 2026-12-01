@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.svg" width="128" alt="glass-skeleton">
+  <img src="docs/glass-gear.svg" width="128" alt="glass-skeleton">
 </p>
 
 <h1 align="center">glass-skeleton</h1>
