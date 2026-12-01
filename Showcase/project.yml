@@ -32,6 +32,8 @@ targets:
         product: GlassLock
       - package: GlassSkeleton
         product: GlassMail
+      - package: GlassSkeleton
+        product: GlassExport
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.siropolov.glass-showcase

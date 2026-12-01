@@ -9,6 +9,7 @@
 "Enter a title." = "Enter a title.";
 "Entries you add show up here." = "Entries you add show up here.";
 "Entry" = "Entry";
+"Export Report" = "Export Report";
 "Fields" = "Fields";
 "Form Sheet" = "Form Sheet";
 "Forms" = "Forms";
@@ -23,6 +24,7 @@
 "Port" = "Port";
 "Reset Settings" = "Reset Settings";
 "SMTP" = "SMTP";
+"Sample Report" = "Sample Report";
 "Saved" = "Saved";
 "Send Test Mail" = "Send Test Mail";
 "Server" = "Server";
