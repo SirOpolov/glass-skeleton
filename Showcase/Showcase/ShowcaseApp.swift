@@ -1,11 +1,19 @@
 import SwiftUI
 import GlassUI
 
+/// The brand of the Showcase: the default green, selectable, English and German.
+let showcaseBrand = Brand(name: "Showcase")
+
 @main
 struct ShowcaseApp: App {
     var body: some Scene {
         WindowGroup {
-            Text(verbatim: "glass-skeleton " + glassVersion)
+            TabView {
+                Tab("Forms", systemImage: "list.bullet.rectangle") {
+                    FormsView()
+                }
+            }
+            .glassApp(showcaseBrand)
         }
     }
 }
