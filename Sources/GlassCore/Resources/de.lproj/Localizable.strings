@@ -1,6 +1,7 @@
 "About" = "Über";
 "Appearance" = "Darstellung";
 "Auto" = "Automatisch";
+"CW" = "KW";
 "Cancel" = "Abbrechen";
 "Custom Color" = "Eigene Farbe";
 "Dark" = "Dunkel";
@@ -17,7 +18,9 @@
 "Large" = "Groß";
 "Light" = "Hell";
 "Medium" = "Mittel";
+"Next Month" = "Nächster Monat";
 "Normal" = "Normal";
+"Previous Month" = "Vorheriger Monat";
 "Restore Default Color" = "Standardfarbe wiederherstellen";
 "Save" = "Sichern";
 "Small" = "Klein";
@@ -25,4 +28,5 @@
 "Text Size" = "Textgröße";
 "Theme" = "Design";
 "This cannot be undone." = "Das kann nicht rückgängig gemacht werden.";
+"Today" = "Heute";
 "Version" = "Version";

@@ -26,6 +26,8 @@ targets:
         product: GlassCore
       - package: GlassSkeleton
         product: GlassUI
+      - package: GlassSkeleton
+        product: GlassCalendar
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.siropolov.glass-showcase
