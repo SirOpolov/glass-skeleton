@@ -2,7 +2,7 @@
 set -euo pipefail
 
 find_device() {
-    xcrun simctl list devices available | grep -m1 -E '^\s+iPhone [0-9]+ \(' | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}' || true
+    xcrun simctl list devices available | grep -E '^\s+iPhone [0-9]+ \(' | tail -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}' || true
 }
 
 id=""
