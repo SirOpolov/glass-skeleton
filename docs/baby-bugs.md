@@ -9,7 +9,8 @@ Small bugs that show up in every new iPhone app, and the glass-skeleton piece th
 | No way to hide the number pad | `.keyboardDismiss()`: one hide keyboard button floating above the keyboard. `FormSheet` has it built in. |
 | Keyboard covers the field while scrolling | `.scrollDismissesKeyboard(.interactively)`, built into `FormSheet`. |
 | Several buttons in the keyboard toolbar, each screen different | The hide button is the only one. Never add Done or Save above the keyboard. |
-| Decimal key missing or wrong for the region | `AmountInput` and `AmountField` fill like a cash register on the number pad, no decimal key needed. |
+| Decimal key wrong for the region | `AmountInput` and `AmountField` take a comma or a dot on the decimal pad and show the separator of the app language. |
+| "12" stays "12" in an amount field | `AmountInput` shows two decimals once the field is left, "12" reads "12,00". |
 
 ## Sheets and navigation
 

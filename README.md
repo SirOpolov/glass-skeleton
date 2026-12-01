@@ -72,7 +72,7 @@ graph BT
 
 | Module | What you get |
 |---|---|
-| `GlassCore` | `tr` and `appLanguage` for live localization, `Shade`, `rgb`, `hex`, `contrastRatio`, `parseCents`, `shiftedAmount`, `formatCents`, `Keychain`, `isBlank`, `initials`, `appVersion` |
+| `GlassCore` | `tr` and `appLanguage` for live localization, `Shade`, `rgb`, `hex`, `contrastRatio`, `parseCents`, `typedAmount`, `completedAmount`, `formatCents`, `Keychain`, `isBlank`, `initials`, `appVersion` |
 | `GlassUI` | `Brand`, `.glassApp`, `.glassBackground`, `FormSheet`, `ErrorText`, `.doneButton`, `.keyboardDismiss`, `ValueField`, `AmountField`, `HexField`, `EmptyState`, `ProminentButton`, `SettingsLabel`, `InitialsAvatar`, `.toast`, `isShowing`, `AppearanceSection`, `LanguageSection`, `AboutSection`, `DangerSection` (re-exports `GlassCore`) |
 | `GlassCalendar` | `weeks`, `weekNumber`, `dayKey`, `monthKey`, `addMonths`, `monthTitle`, `MonthGrid`, `MiniMonth`, `YearGrid`, `MonthHeader`, `MonthField` |
 | `GlassLock` | `.appLock`, `authenticate`, `canLock`, `lockName`, `LockScreen`, `PrivacyCover`, `Shield` |

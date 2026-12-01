@@ -26,11 +26,13 @@ public struct ValueField: View {
     }
 }
 
-/// A text field for an amount that fills like a cash register: digits shift in from the right, the number pad needs
-/// no decimal key and the cursor never has to move. `text` holds the amount as `parseCents` reads it.
+/// A text field for an amount on the decimal pad, typed as written: "12" is 12,00 and "12,5" is 12,50. `text` holds
+/// the amount as `parseCents` reads it and is shown with the decimal separator of the app language. Outside of
+/// editing it shows two decimals, so "12" reads "12,00" once the field is left. Only the display changes.
 public struct AmountInput: View {
     private let title: LocalizedStringKey
     @Binding private var text: String
+    @FocusState private var editing: Bool
 
     public init(_ title: LocalizedStringKey, text: Binding<String>) {
         self.title = title
@@ -38,10 +40,11 @@ public struct AmountInput: View {
     }
 
     public var body: some View {
-        TextField(title, text: Binding(get: { parseCents(text).map { amountText($0) } ?? text }, set: { text = shiftedAmount($0) }), prompt: Text(verbatim: "0"))
-            .keyboardType(.numberPad)
+        TextField(title, text: Binding(get: { editing ? typedAmount(text) : completedAmount(text) }, set: { text = typedAmount($0) }), prompt: Text(verbatim: "0"))
+            .keyboardType(.decimalPad)
             .multilineTextAlignment(.trailing)
             .monospacedDigit()
+            .focused($editing)
     }
 }
 
