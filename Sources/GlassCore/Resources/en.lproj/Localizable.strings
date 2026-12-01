@@ -14,7 +14,10 @@
 "Discard your changes?" = "Discard your changes?";
 "Done" = "Done";
 "Email not found" = "Email not found";
+"Export" = "Export";
+"Export failed" = "Export failed";
 "Extra Large" = "Extra Large";
+"Format" = "Format";
 "Hex Code" = "Hex Code";
 "Hide Keyboard" = "Hide Keyboard";
 "Keep Editing" = "Keep Editing";
@@ -29,9 +32,11 @@
 "Previous Month" = "Previous Month";
 "Restore Default Color" = "Restore Default Color";
 "Save" = "Save";
+"Share" = "Share";
 "Small" = "Small";
 "System" = "System";
 "Text Size" = "Text Size";
+"The file could not be created. Try again." = "The file could not be created. Try again.";
 "The file could not be sealed." = "The file could not be sealed.";
 "The passwords do not match." = "The passwords do not match.";
 "Theme" = "Theme";

@@ -12,6 +12,7 @@ let package = Package(
         .library(name: "GlassLock", targets: ["GlassLock"]),
         .library(name: "GlassMail", targets: ["GlassMail"]),
         .library(name: "GlassStorage", targets: ["GlassStorage"]),
+        .library(name: "GlassExport", targets: ["GlassExport"]),
     ],
     targets: [
         .target(name: "GlassCore", resources: [.process("Resources")]),
@@ -20,6 +21,7 @@ let package = Package(
         .target(name: "GlassLock", dependencies: ["GlassUI"]),
         .target(name: "GlassMail", dependencies: ["GlassCore"]),
         .target(name: "GlassStorage", dependencies: ["GlassCore"]),
+        .target(name: "GlassExport", dependencies: ["GlassUI"]),
         .testTarget(name: "GlassCoreTests", dependencies: ["GlassCore"]),
         .testTarget(name: "GlassUITests", dependencies: ["GlassUI"]),
         .testTarget(name: "GlassCalendarTests", dependencies: ["GlassCalendar"]),

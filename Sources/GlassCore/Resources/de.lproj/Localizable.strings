@@ -14,7 +14,10 @@
 "Discard your changes?" = "Änderungen verwerfen?";
 "Done" = "Fertig";
 "Email not found" = "E-Mail nicht gefunden";
+"Export" = "Exportieren";
+"Export failed" = "Export fehlgeschlagen";
 "Extra Large" = "Sehr groß";
+"Format" = "Format";
 "Hex Code" = "Hex-Code";
 "Hide Keyboard" = "Tastatur ausblenden";
 "Keep Editing" = "Weiter bearbeiten";
@@ -29,9 +32,11 @@
 "Previous Month" = "Vorheriger Monat";
 "Restore Default Color" = "Standardfarbe wiederherstellen";
 "Save" = "Sichern";
+"Share" = "Teilen";
 "Small" = "Klein";
 "System" = "System";
 "Text Size" = "Textgröße";
+"The file could not be created. Try again." = "Die Datei konnte nicht erstellt werden. Versuche es erneut.";
 "The file could not be sealed." = "Die Datei konnte nicht verschlüsselt werden.";
 "The passwords do not match." = "Die Passwörter stimmen nicht überein.";
 "Theme" = "Design";
