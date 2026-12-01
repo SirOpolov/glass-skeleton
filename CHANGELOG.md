@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.1.0 Springjump
+
+- `GlassCore`: live language switch with `tr`, `Shade` colours with hex and WCAG contrast, cash register amounts, Keychain
+- `GlassUI`: `Brand` and `.glassApp`, `FormSheet`, hide keyboard button, value, amount and hex fields, empty state, toast, settings sections
+- `GlassCalendar`: ISO date logic, month grid, mini months, year grid, month header and month field
+- `GlassLock`: Face ID, Touch ID or passcode lock with privacy cover above every sheet
+- `GlassMail`: TLS connection, SMTP and IMAP clients, MIME builder and parser
+- `GlassStorage`: JSON file store, field sealing, password sealed files, record merge
+- `GlassExport`: PDF and PNG rendering, report page, export sheet
+- Showcase app with screenshots in light and dark
+- App template and `scripts/new-app.sh`
+- Baby bug checklist
+
+## 0.0.1 Blueprint
+
+- README, MIT license, logo and roadmap
