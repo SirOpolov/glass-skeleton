@@ -1,0 +1,64 @@
+name: __APP__
+options:
+  developmentLanguage: en
+  bundleIdPrefix: __BUNDLE__
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: "YES"
+packages:
+  GlassSkeleton:
+    url: https://github.com/SirOpolov/glass-skeleton
+    from: 0.1.0
+targets:
+  __APP__:
+    type: application
+    platform: iOS
+    sources:
+      - __APP__
+    info:
+      path: __APP__/Info.plist
+    dependencies:
+      - package: GlassSkeleton
+        product: GlassUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: __BUNDLE__.__LOWER__
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: __APP__
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+  __APP__Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - __APP__Tests
+    dependencies:
+      - target: __APP__
+  __APP__UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - __APP__UITests
+    dependencies:
+      - target: __APP__
+    settings:
+      base:
+        TEST_TARGET_NAME: __APP__
+        GENERATE_INFOPLIST_FILE: "YES"
+schemes:
+  __APP__:
+    build:
+      targets:
+        __APP__: all
+        __APP__Tests: [test]
+        __APP__UITests: [test]
+    test:
+      targets:
+        - __APP__Tests
+        - __APP__UITests

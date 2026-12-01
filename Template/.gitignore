@@ -1,0 +1,11 @@
+.idea
+.DS_Store
+*.xcodeproj
+build/
+raw/
+screenshots/
+Payload/
+*.ipa
+*.xcresult
+__APP__/Info.plist
+/tasks/
