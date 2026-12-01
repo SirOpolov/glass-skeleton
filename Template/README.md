@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/platform-iOS%2026-111111?style=flat-square" alt="iOS 26">
   <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
-  <img src="https://img.shields.io/badge/built%20with-glass--skeleton-18793F?style=flat-square" alt="Built with glass-skeleton">
+  <img src="https://img.shields.io/badge/built%20with-glass--skeleton-1D4ED8?style=flat-square" alt="Built with glass-skeleton">
 </p>
 
 ---
