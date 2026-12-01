@@ -13,8 +13,8 @@ final class ShadeTests: XCTestCase {
     }
 
     func testHexRoundTrip() {
-        let value = rgb("#1F8A4C")!
-        XCTAssertEqual(hex(red: value.red, green: value.green, blue: value.blue), "#1F8A4C")
+        let value = rgb("#18793F")!
+        XCTAssertEqual(hex(red: value.red, green: value.green, blue: value.blue), "#18793F")
         XCTAssertEqual(hex(red: 2, green: -1, blue: 0.5), "#FF0080")
     }
 
