@@ -13,7 +13,12 @@
 "Hours" = "Stunden";
 "No Entries" = "Keine Einträge";
 "Note" = "Notiz";
+"Reset Settings" = "Einstellungen zurücksetzen";
 "Saved" = "Gesichert";
+"Settings reset" = "Einstellungen zurückgesetzt";
+"Settings" = "Einstellungen";
 "Show Toast" = "Hinweis zeigen";
+"Source Code" = "Quellcode";
+"Theme, text size, accent and language go back to their defaults." = "Design, Textgröße, Akzentfarbe und Sprache werden zurückgesetzt.";
 "Title" = "Titel";
 "Views" = "Ansichten";
