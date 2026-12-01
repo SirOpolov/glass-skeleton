@@ -1,7 +1,16 @@
 "Cancel" = "Cancel";
+"Delete" = "Delete";
+"Delete this item?" = "Delete this item?";
+"Discard Changes" = "Discard Changes";
+"Discard your changes?" = "Discard your changes?";
+"Done" = "Done";
 "Extra Large" = "Extra Large";
+"Hide Keyboard" = "Hide Keyboard";
+"Keep Editing" = "Keep Editing";
 "Large" = "Large";
 "Medium" = "Medium";
 "Normal" = "Normal";
+"Save" = "Save";
 "Small" = "Small";
 "System" = "System";
+"This cannot be undone." = "This cannot be undone.";

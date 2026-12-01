@@ -1,7 +1,16 @@
 "Cancel" = "Abbrechen";
+"Delete" = "Löschen";
+"Delete this item?" = "Diesen Eintrag löschen?";
+"Discard Changes" = "Änderungen verwerfen";
+"Discard your changes?" = "Änderungen verwerfen?";
+"Done" = "Fertig";
 "Extra Large" = "Sehr groß";
+"Hide Keyboard" = "Tastatur ausblenden";
+"Keep Editing" = "Weiter bearbeiten";
 "Large" = "Groß";
 "Medium" = "Mittel";
 "Normal" = "Normal";
+"Save" = "Sichern";
 "Small" = "Klein";
 "System" = "System";
+"This cannot be undone." = "Das kann nicht rückgängig gemacht werden.";
