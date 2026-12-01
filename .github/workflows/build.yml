@@ -6,11 +6,6 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
-    inputs:
-      screenshots:
-        description: Run the screenshot UI tests
-        type: boolean
-        default: true
 
 jobs:
   package:
@@ -29,9 +24,32 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen generate
-      - name: UI tests
+      - name: Screenshot tests
         working-directory: Showcase
-        run: xcodebuild test -scheme Showcase -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -test-timeouts-enabled YES -default-test-execution-time-allowance 300
+        run: xcodebuild test -scheme Showcase -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -resultBundlePath TestResults.xcresult -test-timeouts-enabled YES -default-test-execution-time-allowance 300
+      - name: Export screenshots
+        if: always()
+        working-directory: Showcase
+        run: |
+          mkdir -p raw screenshots
+          xcrun xcresulttool export attachments --path TestResults.xcresult --output-path raw || true
+          python3 - <<'PY'
+          import json, os, shutil
+          try:
+              manifest = json.load(open("raw/manifest.json"))
+          except Exception:
+              manifest = []
+          for test in manifest:
+              for item in test.get("attachments", []):
+                  name = item.get("suggestedHumanReadableName", item["exportedFileName"]).split("_")[0]
+                  shutil.copy(os.path.join("raw", item["exportedFileName"]), os.path.join("screenshots", name + ".png"))
+          PY
+          ls screenshots
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: Showcase/screenshots
 
   template:
     runs-on: macos-26
