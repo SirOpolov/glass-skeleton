@@ -9,3 +9,6 @@ Payload/
 Info.plist
 /tasks/
 /CLAUDE.md
+raw/
+screenshots/
+*.xcresult
