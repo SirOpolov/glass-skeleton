@@ -1,9 +1,10 @@
 "About" = "About";
-"App Lock" = "App Lock";
 "Appearance" = "Appearance";
+"Attachment" = "Attachment";
 "Auto" = "Auto";
 "CW" = "CW";
 "Cancel" = "Cancel";
+"Connection closed by server" = "Connection closed by server";
 "Custom Color" = "Custom Color";
 "Dark" = "Dark";
 "Delete" = "Delete";
@@ -11,6 +12,7 @@
 "Discard Changes" = "Discard Changes";
 "Discard your changes?" = "Discard your changes?";
 "Done" = "Done";
+"Email not found" = "Email not found";
 "Extra Large" = "Extra Large";
 "Hex Code" = "Hex Code";
 "Hide Keyboard" = "Hide Keyboard";

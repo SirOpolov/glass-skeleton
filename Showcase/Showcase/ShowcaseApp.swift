@@ -18,6 +18,9 @@ struct ShowcaseApp: App {
                 Tab("Calendar", systemImage: "calendar") {
                     CalendarView()
                 }
+                Tab("Mail", systemImage: "paperplane") {
+                    MailView()
+                }
                 Tab("Settings", systemImage: "gearshape") {
                     SettingsView()
                 }
