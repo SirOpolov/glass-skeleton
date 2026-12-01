@@ -38,6 +38,14 @@ public struct FormSheet<Content: View>: View {
                             Text(verbatim: glassText("Delete"))
                                 .frame(maxWidth: .infinity)
                         }
+                        .confirmationDialog(glassText("Delete this item?"), isPresented: $deleting, titleVisibility: .visible) {
+                            Button(glassText("Delete"), role: .destructive) {
+                                onDelete?()
+                                dismiss()
+                            }
+                        } message: {
+                            Text(verbatim: glassText("This cannot be undone."))
+                        }
                     }
                 }
             }
@@ -70,14 +78,6 @@ public struct FormSheet<Content: View>: View {
                     }
                     .disabled(!errors.isEmpty)
                 }
-            }
-            .confirmationDialog(glassText("Delete this item?"), isPresented: $deleting, titleVisibility: .visible) {
-                Button(glassText("Delete"), role: .destructive) {
-                    onDelete?()
-                    dismiss()
-                }
-            } message: {
-                Text(verbatim: glassText("This cannot be undone."))
             }
         }
     }

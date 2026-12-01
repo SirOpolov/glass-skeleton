@@ -21,6 +21,7 @@ Small bugs that show up in every new iPhone app, and the glass-skeleton piece th
 | Info sheet without a way to close it | `.doneButton()`. |
 | Custom back buttons that break the swipe back gesture | Never hide or replace the system back button, push with `NavigationLink`. |
 | Delete without asking | `FormSheet(onDelete:)` and `DangerSection` confirm first. |
+| Delete confirmation pops up detached from the swiped row | Put the `confirmationDialog` on the row, not the list: `isPresented: isShowing($deleting, item.id)`. |
 
 ## Layout
 

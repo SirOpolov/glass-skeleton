@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `isShowing` binding helper so swipe delete confirmations anchor at their row
+- `FormSheet` anchors its delete confirmation at the Delete button
+
 ## 0.1.0 Springjump
 
 - `GlassCore`: live language switch with `tr`, `Shade` colours with hex and WCAG contrast, cash register amounts, Keychain
