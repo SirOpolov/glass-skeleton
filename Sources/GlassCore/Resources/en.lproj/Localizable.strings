@@ -32,8 +32,13 @@
 "Small" = "Small";
 "System" = "System";
 "Text Size" = "Text Size";
+"The file could not be sealed." = "The file could not be sealed.";
+"The passwords do not match." = "The passwords do not match.";
 "Theme" = "Theme";
 "This cannot be undone." = "This cannot be undone.";
+"This is not a sealed file." = "This is not a sealed file.";
 "Today" = "Today";
 "Unlock" = "Unlock";
+"Use at least 8 characters." = "Use at least 8 characters.";
 "Version" = "Version";
+"Wrong password, or the file is damaged." = "Wrong password, or the file is damaged.";

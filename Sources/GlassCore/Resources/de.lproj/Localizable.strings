@@ -32,8 +32,13 @@
 "Small" = "Klein";
 "System" = "System";
 "Text Size" = "Textgröße";
+"The file could not be sealed." = "Die Datei konnte nicht verschlüsselt werden.";
+"The passwords do not match." = "Die Passwörter stimmen nicht überein.";
 "Theme" = "Design";
 "This cannot be undone." = "Das kann nicht rückgängig gemacht werden.";
+"This is not a sealed file." = "Das ist keine verschlüsselte Datei.";
 "Today" = "Heute";
 "Unlock" = "Entsperren";
+"Use at least 8 characters." = "Verwende mindestens 8 Zeichen.";
 "Version" = "Version";
+"Wrong password, or the file is damaged." = "Falsches Passwort oder die Datei ist beschädigt.";
