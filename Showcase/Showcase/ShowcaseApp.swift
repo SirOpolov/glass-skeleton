@@ -1,4 +1,5 @@
 import SwiftUI
+import GlassLock
 import GlassUI
 
 /// The brand of the Showcase: the default green, selectable, English and German.
@@ -6,6 +7,8 @@ let showcaseBrand = Brand(name: "Showcase")
 
 @main
 struct ShowcaseApp: App {
+    @AppStorage(lockKey) private var lock = false
+
     var body: some Scene {
         WindowGroup {
             TabView {
@@ -20,6 +23,7 @@ struct ShowcaseApp: App {
                 }
             }
             .glassApp(showcaseBrand)
+            .appLock(lock, brand: showcaseBrand, reason: tr("Unlock the Showcase"))
         }
     }
 }
