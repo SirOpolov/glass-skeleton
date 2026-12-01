@@ -6,6 +6,6 @@
 build/
 Payload/
 *.ipa
-Showcase/Showcase/Info.plist
-tasks/
-CLAUDE.md
+Info.plist
+/tasks/
+/CLAUDE.md

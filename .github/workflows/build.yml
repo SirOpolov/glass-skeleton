@@ -1,0 +1,34 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: Run the screenshot UI tests
+        type: boolean
+        default: true
+
+jobs:
+  package:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package tests
+        run: xcodebuild test -scheme GlassSkeleton-Package -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest'
+
+  showcase:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generate project
+        working-directory: Showcase
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: UI tests
+        working-directory: Showcase
+        run: xcodebuild test -scheme Showcase -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -test-timeouts-enabled YES -default-test-execution-time-allowance 300
