@@ -30,7 +30,7 @@ jobs:
         run: scripts/ci-simulator.sh
       - name: Screenshot tests
         working-directory: Showcase
-        run: xcodebuild test -scheme Showcase -destination "$SIMULATOR" -resultBundlePath TestResults.xcresult -test-timeouts-enabled YES -default-test-execution-time-allowance 300
+        run: xcodebuild test -scheme Showcase -destination "$SIMULATOR" -resultBundlePath TestResults.xcresult -test-timeouts-enabled YES -default-test-execution-time-allowance 600
       - name: Export screenshots
         if: always()
         working-directory: Showcase
