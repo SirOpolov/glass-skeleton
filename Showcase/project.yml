@@ -30,6 +30,8 @@ targets:
         product: GlassCalendar
       - package: GlassSkeleton
         product: GlassLock
+      - package: GlassSkeleton
+        product: GlassMail
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.siropolov.glass-showcase

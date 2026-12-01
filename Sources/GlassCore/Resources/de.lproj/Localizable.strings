@@ -1,9 +1,10 @@
 "About" = "Über";
-"App Lock" = "App-Sperre";
 "Appearance" = "Darstellung";
+"Attachment" = "Anhang";
 "Auto" = "Automatisch";
 "CW" = "KW";
 "Cancel" = "Abbrechen";
+"Connection closed by server" = "Verbindung vom Server getrennt";
 "Custom Color" = "Eigene Farbe";
 "Dark" = "Dunkel";
 "Delete" = "Löschen";
@@ -11,6 +12,7 @@
 "Discard Changes" = "Änderungen verwerfen";
 "Discard your changes?" = "Änderungen verwerfen?";
 "Done" = "Fertig";
+"Email not found" = "E-Mail nicht gefunden";
 "Extra Large" = "Sehr groß";
 "Hex Code" = "Hex-Code";
 "Hide Keyboard" = "Tastatur ausblenden";

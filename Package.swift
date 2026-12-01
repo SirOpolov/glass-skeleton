@@ -10,15 +10,18 @@ let package = Package(
         .library(name: "GlassUI", targets: ["GlassUI"]),
         .library(name: "GlassCalendar", targets: ["GlassCalendar"]),
         .library(name: "GlassLock", targets: ["GlassLock"]),
+        .library(name: "GlassMail", targets: ["GlassMail"]),
     ],
     targets: [
         .target(name: "GlassCore", resources: [.process("Resources")]),
         .target(name: "GlassUI", dependencies: ["GlassCore"]),
         .target(name: "GlassCalendar", dependencies: ["GlassUI"]),
         .target(name: "GlassLock", dependencies: ["GlassUI"]),
+        .target(name: "GlassMail", dependencies: ["GlassCore"]),
         .testTarget(name: "GlassCoreTests", dependencies: ["GlassCore"]),
         .testTarget(name: "GlassUITests", dependencies: ["GlassUI"]),
         .testTarget(name: "GlassCalendarTests", dependencies: ["GlassCalendar"]),
+        .testTarget(name: "GlassMailTests", dependencies: ["GlassMail"]),
     ],
     swiftLanguageModes: [.v5]
 )
