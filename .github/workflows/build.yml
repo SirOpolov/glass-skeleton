@@ -12,8 +12,10 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
+      - name: Prepare simulator
+        run: scripts/ci-simulator.sh
       - name: Package tests
-        run: xcodebuild test -scheme GlassSkeleton-Package -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest'
+        run: xcodebuild test -scheme GlassSkeleton-Package -destination "$SIMULATOR"
 
   showcase:
     runs-on: macos-26
@@ -24,9 +26,11 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen generate
+      - name: Prepare simulator
+        run: scripts/ci-simulator.sh
       - name: Screenshot tests
         working-directory: Showcase
-        run: xcodebuild test -scheme Showcase -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -resultBundlePath TestResults.xcresult -test-timeouts-enabled YES -default-test-execution-time-allowance 300
+        run: xcodebuild test -scheme Showcase -destination "$SIMULATOR" -resultBundlePath TestResults.xcresult -test-timeouts-enabled YES -default-test-execution-time-allowance 300
       - name: Export screenshots
         if: always()
         working-directory: Showcase
@@ -62,6 +66,8 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen generate
+      - name: Prepare simulator
+        run: scripts/ci-simulator.sh
       - name: Unit tests
         working-directory: ${{ runner.temp }}/tidepool
-        run: xcodebuild test -scheme Tidepool -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -only-testing:TidepoolTests
+        run: xcodebuild test -scheme Tidepool -destination "$SIMULATOR" -only-testing:TidepoolTests
