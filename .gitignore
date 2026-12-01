@@ -11,3 +11,4 @@ Info.plist
 raw/
 screenshots/
 *.xcresult
+graphify-out/
