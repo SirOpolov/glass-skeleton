@@ -111,3 +111,9 @@ public struct InitialsAvatar: View {
             .accessibilityHidden(true)
     }
 }
+
+/// True while `item` holds the record with `id`, so a confirmation dialog on that record's row opens anchored at
+/// the row instead of detached from the list. Closing the dialog clears `item`.
+public func isShowing<T: Identifiable>(_ item: Binding<T?>, _ id: T.ID) -> Binding<Bool> {
+    Binding(get: { item.wrappedValue?.id == id }, set: { if !$0 { item.wrappedValue = nil } })
+}
