@@ -1,4 +1,5 @@
 "About" = "About";
+"App Lock" = "App Lock";
 "Appearance" = "Appearance";
 "Auto" = "Auto";
 "CW" = "CW";
@@ -17,9 +18,11 @@
 "Language" = "Language";
 "Large" = "Large";
 "Light" = "Light";
+"Locked" = "Locked";
 "Medium" = "Medium";
 "Next Month" = "Next Month";
 "Normal" = "Normal";
+"Passcode" = "Passcode";
 "Previous Month" = "Previous Month";
 "Restore Default Color" = "Restore Default Color";
 "Save" = "Save";
@@ -29,4 +32,5 @@
 "Theme" = "Theme";
 "This cannot be undone." = "This cannot be undone.";
 "Today" = "Today";
+"Unlock" = "Unlock";
 "Version" = "Version";

@@ -1,6 +1,7 @@
 "Add Entry" = "Eintrag hinzufügen";
 "Added" = "Hinzugefügt";
 "Amount" = "Betrag";
+"App Lock" = "App-Sperre";
 "Calendar" = "Kalender";
 "Color" = "Farbe";
 "Edit Entry" = "Eintrag bearbeiten";
@@ -23,4 +24,5 @@
 "Start" = "Beginn";
 "Theme, text size, accent and language go back to their defaults." = "Design, Textgröße, Akzentfarbe und Sprache werden zurückgesetzt.";
 "Title" = "Titel";
+"Unlock the Showcase" = "Showcase entsperren";
 "Views" = "Ansichten";

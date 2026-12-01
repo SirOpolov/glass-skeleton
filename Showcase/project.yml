@@ -28,6 +28,8 @@ targets:
         product: GlassUI
       - package: GlassSkeleton
         product: GlassCalendar
+      - package: GlassSkeleton
+        product: GlassLock
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.siropolov.glass-showcase
@@ -35,6 +37,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Showcase
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSFaceIDUsageDescription: "Showcase uses Face ID to unlock the app."
   ShowcaseUITests:
     type: bundle.ui-testing
     platform: iOS

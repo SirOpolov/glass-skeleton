@@ -1,4 +1,5 @@
 "About" = "Über";
+"App Lock" = "App-Sperre";
 "Appearance" = "Darstellung";
 "Auto" = "Automatisch";
 "CW" = "KW";
@@ -17,9 +18,11 @@
 "Language" = "Sprache";
 "Large" = "Groß";
 "Light" = "Hell";
+"Locked" = "Gesperrt";
 "Medium" = "Mittel";
 "Next Month" = "Nächster Monat";
 "Normal" = "Normal";
+"Passcode" = "Code";
 "Previous Month" = "Vorheriger Monat";
 "Restore Default Color" = "Standardfarbe wiederherstellen";
 "Save" = "Sichern";
@@ -29,4 +32,5 @@
 "Theme" = "Design";
 "This cannot be undone." = "Das kann nicht rückgängig gemacht werden.";
 "Today" = "Heute";
+"Unlock" = "Entsperren";
 "Version" = "Version";
