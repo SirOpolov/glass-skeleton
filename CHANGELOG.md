@@ -5,6 +5,8 @@
 - `isShowing` binding helper so swipe delete confirmations anchor at their row
 - `FormSheet` anchors its delete confirmation at the Delete button
 - Amounts are typed as written on the decimal pad with `typedAmount` and shown with two decimals after editing with `completedAmount`. Replaces the cash register `shiftedAmount`
+- `MenuTile` for start menu grids
+- UI tests get ten minutes on a cold simulator
 
 ## 0.1.0 Springjump
 

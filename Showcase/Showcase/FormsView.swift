@@ -67,6 +67,26 @@ struct FormsView: View {
                 } header: {
                     Text("Swipe to Delete")
                 }
+                Section {
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                        Button {
+                            message = tr("Opened")
+                        } label: {
+                            MenuTile("Overview", systemImage: "chart.pie.fill")
+                        }
+                        .buttonStyle(.plain)
+                        Button {
+                            message = tr("Opened")
+                        } label: {
+                            MenuTile("Settings", systemImage: "gearshape.fill")
+                        }
+                        .buttonStyle(.plain)
+                    }
+                } header: {
+                    Text("Menu Tiles")
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             }
             .glassBackground()
             .navigationTitle("Forms")

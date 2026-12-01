@@ -87,6 +87,38 @@ public struct SettingsLabel: View {
     }
 }
 
+/// A button face for a start menu grid: the symbol in white on the accent and the title on a card, at least 64 points
+/// high. Put it in a `Button` with `.buttonStyle(.plain)` inside a two column `LazyVGrid`.
+public struct MenuTile: View {
+    private let title: LocalizedStringKey
+    private let systemImage: String
+
+    public init(_ title: LocalizedStringKey, systemImage: String) {
+        self.title = title
+        self.systemImage = systemImage
+    }
+
+    public var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: systemImage)
+                .font(.body.bold())
+                .foregroundStyle(.white)
+                .frame(width: 36, height: 36)
+                .background(.tint, in: .rect(cornerRadius: 10))
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 0)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: 64)
+        .background(Color.card, in: .rect(cornerRadius: 16))
+        .contentShape(.rect(cornerRadius: 16))
+    }
+}
+
 /// A coloured circle with up to two initials of a name.
 public struct InitialsAvatar: View {
     private let name: String
