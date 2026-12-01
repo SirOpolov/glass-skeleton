@@ -32,3 +32,18 @@ jobs:
       - name: UI tests
         working-directory: Showcase
         run: xcodebuild test -scheme Showcase -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -test-timeouts-enabled YES -default-test-execution-time-allowance 300
+
+  template:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create app from template
+        run: scripts/new-app.sh Tidepool com.example --into "$RUNNER_TEMP" --owner "glass-skeleton" --package-path "$GITHUB_WORKSPACE"
+      - name: Generate project
+        working-directory: ${{ runner.temp }}/tidepool
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Unit tests
+        working-directory: ${{ runner.temp }}/tidepool
+        run: xcodebuild test -scheme Tidepool -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -only-testing:TidepoolTests

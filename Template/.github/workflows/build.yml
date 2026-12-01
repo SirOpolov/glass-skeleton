@@ -1,0 +1,67 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: Run the screenshot UI tests
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generate project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Unit tests
+        if: ${{ !(startsWith(github.ref, 'refs/tags/v') || inputs.screenshots) }}
+        run: xcodebuild test -scheme __APP__ -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -only-testing:__APP__Tests
+      - name: Unit and screenshot tests
+        if: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.screenshots }}
+        run: xcodebuild test -scheme __APP__ -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -resultBundlePath TestResults.xcresult -test-timeouts-enabled YES -default-test-execution-time-allowance 300
+      - name: Export screenshots
+        if: ${{ always() && (startsWith(github.ref, 'refs/tags/v') || inputs.screenshots) }}
+        run: |
+          mkdir -p raw screenshots
+          xcrun xcresulttool export attachments --path TestResults.xcresult --output-path raw || true
+          python3 - <<'PY'
+          import json, os, shutil
+          try:
+              manifest = json.load(open("raw/manifest.json"))
+          except Exception:
+              manifest = []
+          for test in manifest:
+              for item in test.get("attachments", []):
+                  name = item.get("suggestedHumanReadableName", item["exportedFileName"]).split("_")[0]
+                  shutil.copy(os.path.join("raw", item["exportedFileName"]), os.path.join("screenshots", name + ".png"))
+          PY
+          ls screenshots
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() && (startsWith(github.ref, 'refs/tags/v') || inputs.screenshots) }}
+        with:
+          name: screenshots
+          path: screenshots
+      - name: Build
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: xcodebuild build -scheme __APP__ -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - name: Package IPA
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/__APP__.app Payload/
+          zip -r __APP__.ipa Payload
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" __APP__.ipa --title "__APP__ $GITHUB_REF_NAME" --generate-notes
