@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/SwiftUI-Liquid%20Glass-111111?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI">
   <img src="https://img.shields.io/badge/dependencies-none-111111?style=flat-square" alt="No dependencies">
   <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
+  <a href="https://pay.msero.de"><img src="https://img.shields.io/badge/donate-PayPal-111111?style=flat-square&logo=paypal&logoColor=white" alt="Donate with PayPal"></a>
 </p>
 
 ---
@@ -253,6 +254,14 @@ glass-skeleton is extracted from apps that ship on iPhones every day, among them
 ## Contributing
 
 Issues and pull requests are welcome. Keep it simple: free functions for logic with unit tests, thin views, doc blocks instead of comments, every string in English and German.
+
+## Support
+
+Buy me a coffee:
+
+<p align="center">
+  <a href="https://pay.msero.de"><img src="https://img.shields.io/badge/Donate-PayPal-111111?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate with PayPal"></a>
+</p>
 
 ## License
 
