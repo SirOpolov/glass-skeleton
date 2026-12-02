@@ -99,10 +99,12 @@ public func loadJSONFile<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
     return nil
 }
 
-/// Writes a value to a single JSON file atomically with complete file protection, creating the folder when needed.
+/// Writes a value to a single JSON file atomically, creating the folder when needed. The file is encrypted until the
+/// first unlock after a restart, so a launch in the background while the device is locked still reads it and never
+/// starts empty.
 public func saveJSONFile<T: Encodable>(_ value: T, to url: URL) throws {
     try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-    try encodeJSON(value).write(to: url, options: [.atomic, .completeFileProtection])
+    try encodeJSON(value).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
 }
 
 /// Where `loadJSONFile` keeps an unreadable file: "entries.json" becomes "entries.damaged.json".
