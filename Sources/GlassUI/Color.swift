@@ -21,14 +21,19 @@ public func uiColor(_ hex: String) -> UIColor {
     return UIColor(red: value.red, green: value.green, blue: value.blue, alpha: 1)
 }
 
-/// "#RRGGBB" of a colour in light mode.
-public func hexString(_ color: Color) -> String {
+/// "#RRGGBB" of a colour in the given interface style, light by default.
+public func hexString(_ color: Color, in scheme: ColorScheme = .light) -> String {
     var red: CGFloat = 0
     var green: CGFloat = 0
     var blue: CGFloat = 0
     var alpha: CGFloat = 0
-    UIColor(color).resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+    UIColor(color).resolvedColor(with: UITraitCollection(userInterfaceStyle: scheme == .dark ? .dark : .light)).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
     return hex(red: red, green: green, blue: blue)
+}
+
+/// White or black, whichever reads better on `background` in the given interface style.
+public func contrastForeground(on background: Color, in scheme: ColorScheme) -> Color {
+    Color(uiColor: uiColor(contrastForeground(hexString(background, in: scheme))))
 }
 
 extension Color {

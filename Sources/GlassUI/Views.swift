@@ -62,11 +62,12 @@ public struct ProminentButton: View {
     }
 }
 
-/// A settings row label with a white symbol on a coloured rounded square, like the iOS Settings app.
+/// A settings row label with a white or black symbol, whichever reads better, on a coloured rounded square, like the iOS Settings app.
 public struct SettingsLabel: View {
     private let title: LocalizedStringKey
     private let systemImage: String
     private let color: Color
+    @Environment(\.colorScheme) private var colorScheme
 
     public init(_ title: LocalizedStringKey, systemImage: String, color: Color) {
         self.title = title
@@ -80,7 +81,7 @@ public struct SettingsLabel: View {
         } icon: {
             Image(systemName: systemImage)
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(contrastForeground(on: color, in: colorScheme))
                 .frame(width: 29, height: 29)
                 .background(color, in: .rect(cornerRadius: 7))
         }
@@ -125,11 +126,12 @@ public struct MenuTile: View {
     }
 }
 
-/// A coloured circle with up to two initials of a name.
+/// A coloured circle with up to two initials of a name, in white or black, whichever reads better.
 public struct InitialsAvatar: View {
     private let name: String
     private let color: Color
     private let size: CGFloat
+    @Environment(\.colorScheme) private var colorScheme
 
     public init(_ name: String, color: Color, size: CGFloat = 32) {
         self.name = name
@@ -144,7 +146,7 @@ public struct InitialsAvatar: View {
             .overlay {
                 Text(verbatim: initials(name))
                     .font(.system(size: size * 0.4, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(contrastForeground(on: color, in: colorScheme))
             }
             .accessibilityHidden(true)
     }
