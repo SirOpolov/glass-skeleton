@@ -6,6 +6,7 @@ public struct AppearanceSection: View {
     @AppStorage(themeKey) private var theme = 0
     @AppStorage(textSizeKey) private var textSize = 0
     @AppStorage(accentKey) private var accent = ""
+    @Environment(\.colorScheme) private var colorScheme
 
     public init() {}
 
@@ -51,9 +52,10 @@ public struct AppearanceSection: View {
                         .frame(width: 32, height: 32)
                         .overlay {
                             if selected {
+                                let fg = colorScheme == .dark ? shade.dark : shade.light
                                 Image(systemName: "checkmark")
                                     .font(.footnote.bold())
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(Color(uiColor: uiColor(contrastForeground(fg))))
                             }
                         }
                         .padding(4)
