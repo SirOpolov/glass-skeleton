@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 Vault
+
+- `unseal` returns texts that only start with "sealed:" but hold no sealed data as they are
+- `sealData`, `isSealed` and `openSealed` take a `format` name, so apps keep reading sealed files of their own format
+- `openSealed` refuses files with more than `maximumRounds` PBKDF2 rounds
+- `LockScreen`, `PrivacyCover` and `.appLock` show the brand background when the brand has one
+- `glassVersion` and the Showcase version follow the release
+
 ## 0.2.0 Anchor
 
 - `isShowing` binding helper so swipe delete confirmations anchor at their row
