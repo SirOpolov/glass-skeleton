@@ -6,6 +6,7 @@
 - `FormSheet` anchors its delete confirmation at the Delete button
 - Amounts are typed as written on the decimal pad with `typedAmount` and shown with two decimals after editing with `completedAmount`. Replaces the cash register `shiftedAmount`
 - `MenuTile` for start menu grids
+- `loadJSONFile` and `saveJSONFile` for a single JSON file that is kept as `<name>.damaged.json` when it cannot be read
 - UI tests get ten minutes on a cold simulator
 
 ## 0.1.0 Springjump
