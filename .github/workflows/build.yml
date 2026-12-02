@@ -8,26 +8,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  package:
+  build:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
+      - name: Install xcodegen
+        run: brew install xcodegen
       - name: Prepare simulator
         run: scripts/ci-simulator.sh
       - name: Package tests
         run: xcodebuild test -scheme GlassSkeleton-Package -destination "$SIMULATOR"
-
-  showcase:
-    runs-on: macos-26
-    steps:
-      - uses: actions/checkout@v7
-      - name: Generate project
+      - name: Generate showcase project
         working-directory: Showcase
-        run: |
-          brew install xcodegen
-          xcodegen generate
-      - name: Prepare simulator
-        run: scripts/ci-simulator.sh
+        run: xcodegen generate
       - name: Screenshot tests
         working-directory: Showcase
         run: xcodebuild test -scheme Showcase -destination "$SIMULATOR" -resultBundlePath TestResults.xcresult -test-timeouts-enabled YES -default-test-execution-time-allowance 600
@@ -54,20 +47,11 @@ jobs:
         with:
           name: screenshots
           path: Showcase/screenshots
-
-  template:
-    runs-on: macos-26
-    steps:
-      - uses: actions/checkout@v7
       - name: Create app from template
         run: scripts/new-app.sh Tidepool com.example --into "$RUNNER_TEMP" --owner "glass-skeleton" --package-path "$GITHUB_WORKSPACE"
-      - name: Generate project
+      - name: Generate template project
         working-directory: ${{ runner.temp }}/tidepool
-        run: |
-          brew install xcodegen
-          xcodegen generate
-      - name: Prepare simulator
-        run: scripts/ci-simulator.sh
-      - name: Unit tests
+        run: xcodegen generate
+      - name: Template unit tests
         working-directory: ${{ runner.temp }}/tidepool
         run: xcodebuild test -scheme Tidepool -destination "$SIMULATOR" -only-testing:TidepoolTests
