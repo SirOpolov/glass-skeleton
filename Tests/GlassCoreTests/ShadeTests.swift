@@ -24,6 +24,14 @@ final class ShadeTests: XCTestCase {
         XCTAssertEqual(contrastRatio("#767676", "#FFFFFF"), 4.54, accuracy: 0.01)
     }
 
+    func testContrastForeground() {
+        XCTAssertEqual(contrastForeground("#000000"), "#FFFFFF")
+        XCTAssertEqual(contrastForeground("#1C1B1F"), "#FFFFFF")
+        XCTAssertEqual(contrastForeground("#FFFFFF"), "#000000")
+        XCTAssertEqual(contrastForeground("#E0E0E0"), "#000000")
+        XCTAssertEqual(contrastForeground("#808080"), "#FFFFFF")
+    }
+
     func testSingleHexShade() {
         XCTAssertEqual(Shade("#123456"), Shade(light: "#123456", dark: "#123456"))
     }

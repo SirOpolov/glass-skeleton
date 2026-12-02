@@ -92,6 +92,9 @@ public struct SettingsLabel: View {
 public struct MenuTile: View {
     private let title: LocalizedStringKey
     private let systemImage: String
+    @Environment(\.brand) private var brand
+    @Environment(\.colorScheme) private var colorScheme
+    @AppStorage(accentKey) private var accent = ""
 
     public init(_ title: LocalizedStringKey, systemImage: String) {
         self.title = title
@@ -99,10 +102,13 @@ public struct MenuTile: View {
     }
 
     public var body: some View {
+        let shade = resolvedAccent(brand, stored: accent)
+        let accentHex = colorScheme == .dark ? shade.dark : shade.light
+        let iconForeground = Color(uiColor: uiColor(contrastForeground(accentHex)))
         HStack(spacing: 12) {
             Image(systemName: systemImage)
                 .font(.body.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(iconForeground)
                 .frame(width: 36, height: 36)
                 .background(.tint, in: .rect(cornerRadius: 10))
             Text(title)
