@@ -59,6 +59,13 @@ Small bugs that show up in every new iPhone app, and the glass-skeleton piece th
 | Face ID prompt loops after Cancel | `.appLock` asks once per return to the foreground and offers an Unlock button. |
 | Locked out without a passcode | `authenticate` succeeds when the device has no passcode. |
 
+## Data
+
+| Bug | Fix |
+|---|---|
+| An update or a damaged file wipes all data on the next save | `JSONFileStore` never overwrites unreadable files, `loadJSONFile` copies one to `<name>.damaged.json` first. |
+| Half written file after a crash | `saveJSONFile` and `JSONFileStore` write atomically. |
+
 ## Release
 
 | Bug | Fix |

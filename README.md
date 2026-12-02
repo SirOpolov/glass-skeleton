@@ -77,7 +77,7 @@ graph BT
 | `GlassCalendar` | `weeks`, `weekNumber`, `dayKey`, `monthKey`, `addMonths`, `monthTitle`, `MonthGrid`, `MiniMonth`, `YearGrid`, `MonthHeader`, `MonthField` |
 | `GlassLock` | `.appLock`, `authenticate`, `canLock`, `lockName`, `LockScreen`, `PrivacyCover`, `Shield` |
 | `GlassMail` | `SMTP`, `IMAP`, `Connection`, `OutgoingMail`, `mimeMessage`, `parseMail`, `decodeWords`, `folderName` |
-| `GlassStorage` | `JSONFileStore`, `seal`, `unseal`, `keychainKey`, `sealData`, `openSealed`, `passwordErrors`, `mergeNewer` |
+| `GlassStorage` | `JSONFileStore`, `loadJSONFile`, `saveJSONFile`, `seal`, `unseal`, `keychainKey`, `sealData`, `openSealed`, `passwordErrors`, `mergeNewer` |
 | `GlassExport` | `renderPDF`, `renderPNG`, `ReportPage`, `ReportLine`, `ExportSheet` |
 
 ## Install

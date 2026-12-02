@@ -85,3 +85,27 @@ public struct JSONFileStore<Item: Codable & Identifiable> where Item.ID == UUID 
         directory.appending(path: prefix + "-" + id.uuidString + ".json")
     }
 }
+
+/// The value in a single JSON file, nil when there is no file. A file that cannot be read is first copied to
+/// "<name>.damaged.json", so the next `saveJSONFile` cannot overwrite what is left of it.
+public func loadJSONFile<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
+    guard let data = try? Data(contentsOf: url) else { return nil }
+    if let value = try? decodeJSON(type, from: data) {
+        return value
+    }
+    let copy = damagedCopy(of: url)
+    try? FileManager.default.removeItem(at: copy)
+    try? FileManager.default.copyItem(at: url, to: copy)
+    return nil
+}
+
+/// Writes a value to a single JSON file atomically with complete file protection, creating the folder when needed.
+public func saveJSONFile<T: Encodable>(_ value: T, to url: URL) throws {
+    try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+    try encodeJSON(value).write(to: url, options: [.atomic, .completeFileProtection])
+}
+
+/// Where `loadJSONFile` keeps an unreadable file: "entries.json" becomes "entries.damaged.json".
+public func damagedCopy(of url: URL) -> URL {
+    url.deletingPathExtension().appendingPathExtension("damaged.json")
+}
