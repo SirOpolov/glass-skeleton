@@ -38,10 +38,12 @@ public func authenticate(reason: String) async -> Bool {
 /// The screen over the app while it is locked, with a button to try again after a cancelled prompt.
 public struct LockScreen: View {
     private let name: String
+    private let background: Color
     private let unlock: () -> Void
 
-    public init(name: String, unlock: @escaping () -> Void) {
+    public init(name: String, background: Color = Color(uiColor: .systemBackground), unlock: @escaping () -> Void) {
         self.name = name
+        self.background = background
         self.unlock = unlock
     }
 
@@ -68,16 +70,18 @@ public struct LockScreen: View {
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(uiColor: .systemBackground))
+        .background(background)
     }
 }
 
 /// An opaque cover while the app is not active, so the app switcher never shows its content.
 public struct PrivacyCover: View {
     private let systemImage: String
+    private let background: Color
 
-    public init(systemImage: String) {
+    public init(systemImage: String, background: Color = Color(uiColor: .systemBackground)) {
         self.systemImage = systemImage
+        self.background = background
     }
 
     public var body: some View {
@@ -85,7 +89,7 @@ public struct PrivacyCover: View {
             .font(.system(size: 64))
             .foregroundStyle(.tint)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color(uiColor: .systemBackground))
+            .background(background)
             .accessibilityHidden(true)
     }
 }
@@ -119,8 +123,9 @@ public final class Shield {
 
 extension View {
     /// Locks the app with Face ID, Touch ID or the passcode while `enabled`, and covers it in the app switcher while
-    /// `cover` is on. The app locks when it goes to the background and asks once when it comes back, never again
-    /// after a cancelled prompt, so it cannot loop. Apply it outside `.glassApp`, so a language switch never locks.
+    /// `cover` is on. Both show the brand background when the brand has one. The app locks when it goes to the
+    /// background and asks once when it comes back, never again after a cancelled prompt, so it cannot loop. Apply it
+    /// outside `.glassApp`, so a language switch never locks.
     public func appLock(_ enabled: Bool, brand: Brand, reason: String, cover: Bool = true, symbol: String = "lock.fill") -> some View {
         modifier(AppLock(enabled: enabled, brand: brand, reason: reason, cover: cover, symbol: symbol))
     }
@@ -176,10 +181,11 @@ struct AppLock: ViewModifier {
     }
 
     private func update(_ current: ScenePhase) {
+        let background = brand.background?.color ?? Color(uiColor: .systemBackground)
         if enabled && locked {
-            show(LockScreen(name: brand.name) { unlock() })
+            show(LockScreen(name: brand.name, background: background) { unlock() })
         } else if cover && current != .active {
-            show(PrivacyCover(systemImage: symbol))
+            show(PrivacyCover(systemImage: symbol, background: background))
         } else {
             shield.hide()
         }
