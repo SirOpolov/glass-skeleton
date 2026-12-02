@@ -29,6 +29,11 @@ public func hex(red: Double, green: Double, blue: Double) -> String {
     return String(format: "#%02X%02X%02X", channel(red), channel(green), channel(blue))
 }
 
+/// "#FFFFFF" when white has at least 3:1 contrast on the background, "#000000" otherwise.
+public func contrastForeground(_ background: String) -> String {
+    contrastRatio("#FFFFFF", background) >= 3 ? "#FFFFFF" : "#000000"
+}
+
 /// True for "#RRGGBB" and "RRGGBB".
 public func isHex(_ text: String) -> Bool {
     rgb(text) != nil
