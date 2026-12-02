@@ -90,7 +90,7 @@ graph BT
 packages:
   GlassSkeleton:
     url: https://github.com/SirOpolov/glass-skeleton
-    from: 0.1.0
+    from: 0.2.0
 targets:
   MyApp:
     dependencies:
@@ -216,7 +216,7 @@ You get:
 
 ```
 tidepool/
-├── project.yml              XcodeGen, iOS 26, portrait, glass-skeleton from 0.1.0
+├── project.yml              XcodeGen, iOS 26, portrait, glass-skeleton from 0.2.0
 ├── Tidepool/
 │   ├── App.swift            brand, .glassApp, tabs
 │   ├── HomeView.swift       centred empty state

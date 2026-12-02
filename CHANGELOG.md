@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 Anchor
 
 - `isShowing` binding helper so swipe delete confirmations anchor at their row
 - `FormSheet` anchors its delete confirmation at the Delete button
