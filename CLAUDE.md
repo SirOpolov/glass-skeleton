@@ -9,7 +9,7 @@ MIT Swift package plus app template to start iOS 26 SwiftUI apps. Modules `Glass
 - In the README and release notes, describe only what the package does today. No promises about upcoming features.
 
 ## Build and test
-- Do not expect a local Swift or Xcode toolchain. GitHub Actions `macos-26` is the only build.
+- Do not expect a local Swift or Xcode toolchain. GitHub Actions `macos-26` is the only build. Its `concurrency` group keeps it to one macOS runner at a time: runs queue, and a newer queued run replaces an older queued one.
 - After a push: `gh run list --limit 1`, `gh run watch <id> --exit-status`, on failure `gh run view <id> --log-failed`.
 
 ## Conventions

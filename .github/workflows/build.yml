@@ -7,6 +7,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: macos
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: macos-26
