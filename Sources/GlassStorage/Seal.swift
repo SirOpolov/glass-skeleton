@@ -12,11 +12,12 @@ public func seal(_ text: String, _ key: SymmetricKey) throws -> String {
     return sealedPrefix + combined.base64EncodedString()
 }
 
-/// The text of a sealed value, any other text as it is. Throws when a sealed value cannot be opened, so data is never
-/// loaded, and later saved, with a field silently missing.
+/// The text of a sealed value, any other text as it is, also one that only starts with "sealed:" but holds no sealed
+/// data. Throws when a sealed value cannot be opened, so data is never loaded, and later saved, with a field silently
+/// missing.
 public func unseal(_ text: String, _ key: SymmetricKey?) throws -> String {
-    guard text.hasPrefix(sealedPrefix) else { return text }
-    guard let key, let data = Data(base64Encoded: String(text.dropFirst(sealedPrefix.count))) else {
+    guard text.hasPrefix(sealedPrefix), let data = Data(base64Encoded: String(text.dropFirst(sealedPrefix.count))), data.count > 28 else { return text }
+    guard let key else {
         throw StorageError(glassText("A protected field could not be opened on this device."))
     }
     let plain = try AES.GCM.open(AES.GCM.SealedBox(combined: data), using: key)
